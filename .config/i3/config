@@ -42,9 +42,10 @@ workspace 9 output eDP-1
 workspace 10 output eDP-1
 
 # --- STICKY NOTE ---
-# A nvim note that lives in i3's scratchpad: $mod+n toggles it in and out of
-# view over whatever is on screen. It keeps running while hidden, so it opens
-# instantly and holds its cursor position and undo history between peeks.
+# One note per day, in i3's scratchpad: $mod+n toggles it in and out of view
+# over whatever is on screen. A cold start asks today-or-browse; after that the
+# session keeps running while hidden, so it reappears instantly with its cursor
+# position and undo history intact, and toggling away saves first.
 for_window [class="com.sticky.note"] floating enable, resize set 960 640, move position center, move scratchpad, scratchpad show
 bindsym $mod+n exec --no-startup-id ~/.config/i3/sticky.sh
 

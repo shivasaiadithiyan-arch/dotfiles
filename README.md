@@ -68,7 +68,7 @@ debug adapters listed in `init.lua`. Give it a minute and check `:Lazy` and
 
 | Key | Does |
 | --- | --- |
-| `$mod+n` | sticky note (nvim scratchpad, toggles in and out of view) |
+| `$mod+n` | sticky note -- asks today or browse-by-date; press again to save and hide |
 | `$mod+minus` | cycle windows parked in the i3 scratchpad |
 | `$mod+Shift+minus` | park the focused window in the scratchpad |
 | `$mod+e` | budget sheet (nvim scratchpad, same toggle as the note) |
@@ -78,6 +78,31 @@ debug adapters listed in `init.lua`. Give it a minute and check `:Lazy` and
 | `<space>d...` (nvim) | debugger: `db` breakpoint, `dc` start/continue, `du` UI |
 | `<space>b...` (budget) | `ba` add one, `bi` add many, `bs` month summary, `by` year, `br` repeat today |
 | `<space>n...` (notes) | `nn` new, `no` open, `nf` search all notes, `nt` dated heading, `nr` rename, `nd` delete |
+| `<space>j...` (sticky) | `jj` today, `jb` browse by date, `jl` list days, `jf` search, `jx` toggle checkbox, `jc` carry over unfinished |
+| `[d` / `]d` (sticky) | jump to the previous / next day that has a note |
 | `<space>u` (nvim) | undo tree |
 | `<space>rn` (nvim) | LSP rename across the project |
 
+## Where the notes live
+
+The scratchpad windows above are only editors. What you write with them stays
+in `~/notes`, which is **not** part of this repo and is never pushed anywhere:
+
+```
+~/notes/
+  sticky/          one markdown file per day, named dd-mm-yy
+    23-11-26.md
+    archive/       whole past months, one .tar.gz each
+  books/           one file per book
+  budget/ledger.md the expense ledger
+```
+
+A day's sticky is a few hundred bytes of text, but a filesystem hands out
+space in 4 KiB blocks, so each one costs a block no matter how short it is --
+compressing a single note would save nothing. `:StickyArchive` rolls whole
+months older than two into one `.tar.gz` apiece, which turns a year from about
+1.4 MB into tens of kilobytes. Browsing to an archived date pulls that single
+day back out on demand, so nothing becomes unreachable. `:StickyStats` prints
+what the notes actually cost.
+
+Set `$STICKY_DIR`, `$BOOK_NOTES_DIR` or `$BUDGET_FILE` to keep them elsewhere.

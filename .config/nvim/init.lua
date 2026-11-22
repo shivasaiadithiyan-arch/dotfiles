@@ -708,3 +708,7 @@ require('budget').setup()
 
 -- Reading notes: one markdown file per book, toggled from i3 with $mod+t.
 require('booknotes').setup()
+
+-- Sticky notes: one small markdown file per day in ~/notes/sticky, named
+-- dd-mm-yy. Toggled from i3 with $mod+n, which asks today-or-browse.
+require('sticky').setup()
