@@ -698,6 +698,13 @@ require('lazy').setup {
   },
 }
 
+-- Prompts as floating windows, not a one-line cmdline prompt that is easy to
+-- miss. Must come before anything that prompts.
+require('float_input').setup()
+
 -- Budget tracker: a markdown-table ledger that behaves like a spreadsheet.
 -- Toggled from i3 with $mod+e; see lua/budget.lua for the keymaps.
 require('budget').setup()
+
+-- Reading notes: one markdown file per book, toggled from i3 with $mod+t.
+require('booknotes').setup()

@@ -55,6 +55,13 @@ bindsym $mod+n exec --no-startup-id ~/.config/i3/sticky.sh
 for_window [class="com.budget.sheet"] floating enable, resize set 1200 740, move position center, move scratchpad, scratchpad show
 bindsym $mod+e exec --no-startup-id ~/.config/i3/budget.sh
 
+# --- READING NOTES ---
+# $mod+t takes a note: it asks for a new note or an existing one, then drops
+# you at the bottom of the file in insert mode. Pressing it again saves and
+# hides, so a thought cannot be lost by forgetting to :w.
+for_window [class="com.book.notes"] floating enable, resize set 1000 700, move position center, move scratchpad, scratchpad show
+bindsym $mod+t exec --no-startup-id ~/.config/i3/booknote.sh
+
 # Park any window in the scratchpad, not just the sticky note. $mod+minus
 # cycles through everything parked there, the sticky note included.
 bindsym $mod+Shift+minus move scratchpad
