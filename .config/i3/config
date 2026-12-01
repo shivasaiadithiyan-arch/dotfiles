@@ -1,8 +1,11 @@
 # --- AUTOSTART ANCILLARY PROGRAMS ---
 # Core desktop layout and rendering (runs on every config reload)
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY WAYLAND_DISPLAY
-exec_always --no-startup-id autorandr --change --default undocked
-exec_always --no-startup-id feh --bg-fill ~/Documents/wallpapers/punisher.jpg
+# Sequenced, not two independent execs: i3 does not wait between them, so feh
+# used to paint a 1920x1080 root pixmap before autorandr had grown the screen
+# to 1920x2160, leaving everything on eDP-1 black. autorandr's postswitch hook
+# repaints on dock and undock; this covers startup and reload.
+exec_always --no-startup-id autorandr --change --default undocked && ~/.config/i3/wallpaper.sh
 exec_always --no-startup-id picom -b
 exec --no-startup-id gammastep -O 3500
 

@@ -10,6 +10,7 @@ configs are linked into place.
 ```
 .config/nvim/        neovim (kickstart.nvim fork, single init.lua)
 .config/i3/          i3wm config + lock.sh + sticky.sh + budget.sh + booknote.sh
+                     + wallpaper.sh (also autorandr's postswitch hook)
 .config/i3status/    status bar
 .config/ghostty/     terminal
 .xinitrc             starts i3 on the systemd user bus (no dbus-launch)
@@ -55,7 +56,9 @@ debug adapters listed in `init.lua`. Give it a minute and check `:Lazy` and
 - **Output names** in `.config/i3/config` (`HDMI-1`, `eDP-1`) are specific to
   this laptop. Run `xrandr --query` on the new machine and fix the
   `workspace N output ...` lines to match.
-- **Wallpaper**: the `feh` line points at `~/Documents/wallpapers/punisher.jpg`.
+- **Wallpaper**: `.config/i3/wallpaper.sh` defaults to
+  `~/Documents/wallpapers/greek.jpg`, which is not in this repo. Drop any
+  image there and run `wallpaper.sh <name>`; see Wallpaper below.
 - **GPU**: this machine is an ASUS laptop with Intel + NVIDIA hybrid graphics
   (`supergfxctl`, `nvidia-open-dkms`). On different hardware, drop
   `supergfxctl` and `rog-control-center-x11` from the AUR list.
@@ -82,6 +85,30 @@ debug adapters listed in `init.lua`. Give it a minute and check `:Lazy` and
 | `[d` / `]d` (sticky) | jump to the previous / next day that has a note |
 | `<space>u` (nvim) | undo tree |
 | `<space>rn` (nvim) | LSP rename across the project |
+
+## Wallpaper
+
+`feh` paints the X root pixmap, and that pixmap is sized to the screen as it
+was when feh ran. This machine docks to a monitor stacked *above* the built-in
+panel, so the screen grows from 1920x1080 to 1920x2160 -- and a pixmap painted
+before that only covers the top strip, leaving every workspace pinned to
+`eDP-1` black.
+
+So the wallpaper is set by `.config/i3/wallpaper.sh`, after the layout settles,
+from both places that can change it: i3's autostart (startup and reload, where
+it is sequenced after `autorandr` with `&&` rather than racing it) and
+`~/.config/autorandr/postswitch.d/10-wallpaper`, which is a symlink to the same
+script and fires on every dock, undock and hotplug.
+
+```
+wallpaper.sh                 repaint the current one
+wallpaper.sh cutecat         switch, by bare name
+wallpaper.sh ~/pics/foo.png  switch, by path
+```
+
+The choice is remembered in `~/.local/state/wallpaper`, so a bare call after
+docking keeps what you picked. Images live in `~/Documents/wallpapers`
+(override with `$WALLPAPER_DIR`).
 
 ## Where the notes live
 
